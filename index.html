@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="zh-Hant">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#11100e">
+    <title>節慶小舞台｜打鼓與舞獅</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="game.js" defer></script>
+  </head>
+  <body>
+    <main class="app">
+      <section class="selection-screen" id="selection-screen" aria-labelledby="page-title">
+        <p class="eyebrow">歡迎來到</p>
+        <h1 id="page-title">節慶小舞台</h1>
+        <p class="intro">今天想玩甚麼呢？選一個活動，開始你的表演！</p>
+
+        <div class="activity-list" aria-label="選擇活動">
+          <button class="activity-card" type="button" data-activity="drum" aria-describedby="drum-hint">
+            <span class="image-frame">
+              <img src="3.png" alt="一面紅色的鼓和兩支鼓棍">
+            </span>
+            <span class="card-title">打鼓</span>
+            <span class="card-hint" id="drum-hint">停留 2 秒，或點擊選擇</span>
+            <span class="dwell-track" aria-hidden="true"><span></span></span>
+          </button>
+          <button class="activity-card" type="button" data-activity="lion" aria-describedby="lion-hint">
+            <span class="image-frame">
+              <img src="4.png" alt="色彩繽紛的舞獅">
+            </span>
+            <span class="card-title">舞獅</span>
+            <span class="card-hint" id="lion-hint">停留 2 秒，或點擊選擇</span>
+            <span class="dwell-track" aria-hidden="true"><span></span></span>
+          </button>
+        </div>
+        <p class="instruction">把鼠標移到一張圖片上，停留約 2 秒即可開始。</p>
+      </section>
+
+      <section class="announcement-screen" id="announcement-screen" hidden aria-live="polite">
+        <p class="eyebrow">準備開始</p>
+        <h1>打鼓</h1>
+        <p>請聽一聽，然後一起來敲鼓！</p>
+      </section>
+
+      <section class="performance-screen" id="performance-screen" hidden aria-labelledby="activity-title">
+        <header class="performance-header">
+          <div>
+            <p class="eyebrow">節慶小舞台</p>
+            <h1 id="activity-title"></h1>
+          </div>
+          <button class="back-button" type="button" id="back-button">← 返回選擇</button>
+        </header>
+
+        <button class="performance-area" id="performance-area" type="button">
+          <span class="instrument-wrap" id="instrument-wrap">
+            <img class="instrument-image" id="instrument-image" alt="">
+            <img class="sticks-image" id="sticks-image" src="1.png" alt="" hidden>
+          </span>
+          <span class="performance-prompt" id="performance-prompt"></span>
+        </button>
+      </section>
+    </main>
+  </body>
+</html>

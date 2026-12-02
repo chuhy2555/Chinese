@@ -175,7 +175,7 @@ function playPerformanceSound(activity) {
 
   const beats = activity === "drum"
     ? [0, 0.34, 0.68, 1.02, 1.36, 1.7]
-    : [0, 0.42, 0.84, 1.26, 1.68];
+    : [0, 0.5, 1, 1.5, 2, 2.5, 3, 3.5];
 
   beats.forEach((offset, index) => {
     const pitch = activity === "lion" && index % 2 === 1 ? 1.28 : 1;
@@ -199,15 +199,28 @@ function animateDrumHit() {
 }
 
 function animateLionDance() {
+  const duration = 4000;
   instrumentImage.animate(
     [
-      { transform: "translate(0, 0) rotate(0) scale(1)" },
-      { transform: "translate(-2%, -2%) rotate(-4deg) scale(1.04)", offset: 0.22 },
-      { transform: "translate(2%, 0) rotate(4deg) scale(1.04)", offset: 0.46 },
-      { transform: "translate(-1%, -2%) rotate(-3deg) scale(1.03)", offset: 0.7 },
-      { transform: "translate(0, 0) rotate(0) scale(1)" },
+      { transform: "translate(0, 0) rotate(0) scale(1)", filter: "brightness(1) saturate(1)" },
+      { transform: "translate(-2%, -4%) rotate(-6deg) scale(1.07)", filter: "brightness(1.12) saturate(1.25)", offset: 0.16 },
+      { transform: "translate(3%, -1%) rotate(6deg) scale(1.04)", filter: "brightness(1.06) saturate(1.15)", offset: 0.33 },
+      { transform: "translate(-3%, -3%) rotate(-5deg) scale(1.08)", filter: "brightness(1.14) saturate(1.3)", offset: 0.5 },
+      { transform: "translate(2%, 0) rotate(5deg) scale(1.04)", filter: "brightness(1.08) saturate(1.18)", offset: 0.67 },
+      { transform: "translate(0, -4%) rotate(-3deg) scale(1.06)", filter: "brightness(1.12) saturate(1.25)", offset: 0.84 },
+      { transform: "translate(0, 0) rotate(0) scale(1)", filter: "brightness(1) saturate(1)" },
     ],
-    { duration: 2000, easing: "ease-in-out" },
+    { duration, easing: "ease-in-out" },
+  );
+  performanceArea.animate(
+    [
+      { boxShadow: "0 0 0 0 rgb(255 106 54 / 0%)" },
+      { boxShadow: "0 0 34px 8px rgb(237 82 40 / 32%)", offset: 0.2 },
+      { boxShadow: "0 0 42px 12px rgb(255 201 73 / 30%)", offset: 0.5 },
+      { boxShadow: "0 0 34px 8px rgb(237 82 40 / 32%)", offset: 0.8 },
+      { boxShadow: "0 0 0 0 rgb(255 106 54 / 0%)" },
+    ],
+    { duration, easing: "ease-in-out" },
   );
 }
 

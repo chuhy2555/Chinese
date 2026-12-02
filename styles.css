@@ -8,19 +8,41 @@
   background: #11100e;
   color: #fff9ed;
   font-weight: 400;
+  width: 100%;
+  height: 100%;
 }
 
 * {
   box-sizing: border-box;
 }
 
+html {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  overscroll-behavior: none;
+  touch-action: none;
+}
+
 body {
-  min-width: 320px;
-  min-height: 100vh;
+  width: 100vw;
+  height: 100vh;
+  height: 100dvh;
   margin: 0;
+  overflow: hidden;
+  overscroll-behavior: none;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
   background:
     radial-gradient(ellipse at 50% 5%, rgb(91 49 17 / 27%), transparent 58%),
     #11100e;
+}
+
+img {
+  -webkit-user-drag: none;
+  user-select: none;
+  -webkit-user-select: none;
 }
 
 button {
@@ -38,10 +60,15 @@ button:focus-visible {
 }
 
 .app {
-  min-height: 100vh;
+  width: 100%;
+  height: 100%;
   display: grid;
   place-items: center;
-  padding: 48px 24px;
+  padding:
+    max(16px, calc(env(safe-area-inset-top, 0px) + 16px))
+    max(16px, calc(env(safe-area-inset-right, 0px) + 16px))
+    max(16px, calc(env(safe-area-inset-bottom, 0px) + 16px))
+    max(16px, calc(env(safe-area-inset-left, 0px) + 16px));
 }
 
 .selection-screen {
@@ -235,6 +262,7 @@ h1 {
   position: relative;
   display: block;
   width: min(100%, 900px);
+  width: min(100%, 900px, 100dvh);
   overflow: hidden;
   border-radius: 14px;
   background: #fff;
@@ -277,7 +305,11 @@ h1 {
 
 @media (max-width: 620px) {
   .app {
-    padding: 32px 16px;
+    padding:
+      max(12px, calc(env(safe-area-inset-top, 0px) + 12px))
+      max(12px, calc(env(safe-area-inset-right, 0px) + 12px))
+      max(12px, calc(env(safe-area-inset-bottom, 0px) + 12px))
+      max(12px, calc(env(safe-area-inset-left, 0px) + 12px));
   }
 
   .activity-list {
@@ -313,6 +345,43 @@ h1 {
 
   .performance-area {
     padding: 10px;
+  }
+}
+
+@media (max-height: 560px) {
+  .app {
+    padding-top: max(8px, calc(env(safe-area-inset-top, 0px) + 8px));
+    padding-bottom: max(8px, calc(env(safe-area-inset-bottom, 0px) + 8px));
+  }
+
+  .eyebrow {
+    margin-bottom: 6px;
+  }
+
+  .intro {
+    margin: 8px 0 16px;
+    font-size: 0.9rem;
+  }
+
+  .image-frame {
+    max-height: 22dvh;
+  }
+
+  .card-title {
+    margin-top: 8px;
+  }
+
+  .instruction {
+    margin-top: 12px;
+  }
+
+  .performance-header {
+    margin-bottom: 10px;
+  }
+
+  .performance-area {
+    gap: 8px;
+    padding: 8px;
   }
 }
 

@@ -11,6 +11,7 @@ const activityCards = document.querySelectorAll(".activity-card");
 
 let audioContext;
 let announcementTimeout;
+let audioOutput;
 
 function showSelection() {
   window.clearTimeout(announcementTimeout);
@@ -50,6 +51,13 @@ function announceDrumming() {
   const utterance = new SpeechSynthesisUtterance("打鼓");
   utterance.lang = "zh-HK";
   utterance.rate = 0.85;
+  utterance.volume = 1;
+  const cantoneseVoice = window.speechSynthesis.getVoices().find((voice) =>
+    /^(?:yue|zh[-_]HK|zh[-_]Hant[-_]HK)([-_]|$)/i.test(voice.lang),
+  );
+  if (cantoneseVoice) {
+    utterance.voice = cantoneseVoice;
+  }
 
   let hasStarted = false;
   const startActivity = () => {
@@ -61,7 +69,10 @@ function announceDrumming() {
 
   utterance.addEventListener("end", startActivity, { once: true });
   utterance.addEventListener("error", startActivity, { once: true });
-  announcementTimeout = window.setTimeout(startActivity, 2500);
+  announcementTimeout = window.setTimeout(() => {
+    startActivity();
+    window.speechSynthesis.cancel();
+  }, 6000);
   window.speechSynthesis.cancel();
   window.speechSynthesis.speak(utterance);
 }
@@ -106,6 +117,16 @@ function getAudioContext() {
     const AudioContextConstructor = window.AudioContext || window.webkitAudioContext;
     if (!AudioContextConstructor) return null;
     audioContext = new AudioContextConstructor();
+    const compressor = audioContext.createDynamicsCompressor();
+    compressor.threshold.value = -18;
+    compressor.knee.value = 12;
+    compressor.ratio.value = 4;
+    compressor.attack.value = 0.003;
+    compressor.release.value = 0.25;
+    audioOutput = audioContext.createGain();
+    audioOutput.gain.value = 1.35;
+    audioOutput.connect(compressor);
+    compressor.connect(audioContext.destination);
   }
   if (audioContext.state === "suspended") {
     audioContext.resume();
@@ -120,10 +141,10 @@ function playDrumSound(context, startTime, pitch = 1) {
   oscillator.frequency.setValueAtTime(115 * pitch, startTime);
   oscillator.frequency.exponentialRampToValueAtTime(48 * pitch, startTime + 0.22);
   body.gain.setValueAtTime(0.0001, startTime);
-  body.gain.exponentialRampToValueAtTime(0.55, startTime + 0.012);
+  body.gain.exponentialRampToValueAtTime(0.75, startTime + 0.012);
   body.gain.exponentialRampToValueAtTime(0.0001, startTime + 0.3);
   oscillator.connect(body);
-  body.connect(context.destination);
+  body.connect(audioOutput);
   oscillator.start(startTime);
   oscillator.stop(startTime + 0.31);
 
@@ -139,11 +160,11 @@ function playDrumSound(context, startTime, pitch = 1) {
   filter.type = "lowpass";
   filter.frequency.value = 1400;
   snap.gain.setValueAtTime(0.0001, startTime);
-  snap.gain.exponentialRampToValueAtTime(0.22, startTime + 0.008);
+  snap.gain.exponentialRampToValueAtTime(0.32, startTime + 0.008);
   snap.gain.exponentialRampToValueAtTime(0.0001, startTime + 0.14);
   noise.connect(filter);
   filter.connect(snap);
-  snap.connect(context.destination);
+  snap.connect(audioOutput);
   noise.start(startTime);
   noise.stop(startTime + 0.15);
 }
